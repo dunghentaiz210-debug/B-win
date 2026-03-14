@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portfolio Trịnh Tấn Phát</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#020617,#0f172a,#1e293b);
+color:white;
+scroll-behavior:smooth;
+}
+
+/* scrollbar */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#38bdf8;
+border-radius:20px;
+}
+
+/* header */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:rgba(2,6,23,0.8);
+backdrop-filter:blur(10px);
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+}
+
+.logo{
+color:#38bdf8;
+font-size:22px;
+font-weight:600;
+}
+
+nav a{
+margin:0 15px;
+color:white;
+text-decoration:none;
+transition:.3s;
+position:relative;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+width:0%;
+height:2px;
+background:#38bdf8;
+left:0;
+bottom:-4px;
+transition:.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* section */
+
+section{
+padding:120px 80px;
+}
+
+/* hero */
+
+.hero{
+text-align:center;
+padding:220px 20px;
+}
+
+.hero img{
+width:160px;
+border-radius:50%;
+border:4px solid #38bdf8;
+margin-bottom:20px;
+animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+.hero h1{
+font-size:45px;
+margin-bottom:10px;
+}
+
+.hero p{
+opacity:.8;
+margin-bottom:30px;
+}
+
+.btn{
+padding:12px 30px;
+border:none;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+background:linear-gradient(45deg,#38bdf8,#0ea5e9);
+color:white;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+/* title */
+
+.title{
+font-size:30px;
+margin-bottom:30px;
+border-left:5px solid #38bdf8;
+padding-left:12px;
+}
+
+/* card */
+
+.card{
+background:rgba(30,41,59,0.6);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:12px;
+}
+
+/* skills */
+
+.skill{
+margin-top:15px;
+}
+
+.bar{
+background:#334155;
+height:10px;
+border-radius:20px;
+margin-top:6px;
+overflow:hidden;
+}
+
+.fill{
+background:#38bdf8;
+height:10px;
+width:0;
+border-radius:20px;
+transition:1.5s;
+}
+
+/* projects */
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.project{
+background:#1e293b;
+border-radius:12px;
+overflow:hidden;
+transition:.3s;
+}
+
+.project:hover{
+transform:translateY(-8px) scale(1.03);
+}
+
+.project img{
+width:100%;
+height:170px;
+object-fit:cover;
+}
+
+.project-content{
+padding:18px;
+}
+
+/* contact */
+
+.contact{
+background:#1e293b;
+padding:30px;
+border-radius:12px;
+max-width:500px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:6px;
+}
+
+/* footer */
+
+footer{
+background:#020617;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+/* animation */
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* back to top */
+
+#topBtn{
+position:fixed;
+bottom:30px;
+right:30px;
+background:#38bdf8;
+border:none;
+color:white;
+padding:12px 15px;
+border-radius:50%;
+cursor:pointer;
+display:none;
+}
+
+/* responsive */
+
+@media(max-width:900px){
+
+section{
+padding:100px 25px;
+}
+
+header{
+padding:20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Trịnh Tấn Phát</div>
+
+<nav>
+<a href="#gioithieu">Giới thiệu</a>
+<a href="#skills">Kỹ năng</a>
+<a href="#duan">Dự án</a>
+<a href="#lienhe">Liên hệ</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<img src="https://i.imgur.com/2DhmtJ4.png">
+
+<h1>Trịnh Tấn Phát</h1>
+
+<p>Học sinh đam mê lập trình và công nghệ</p>
+
+<button class="btn" onclick="scrollToSection('duan')">Xem dự án</button>
+
+</section>
+
+<section id="gioithieu" class="reveal">
+
+<h2 class="title">Giới thiệu</h2>
+
+<div class="card">
+
+<p>
+Tôi là <b>Trịnh Tấn Phát</b>, học sinh lớp <b>11B4</b> tại 
+<b>THPT Tôn Đức Thắng</b>.
+</p>
+
+<br>
+
+<p>
+Hiện tôi đang sống tại <b>Thanh Mỹ - Tân Định - Khánh Hòa</b>.
+</p>
+
+<br>
+
+<p>
+Tôi đam mê <b>lập trình và công nghệ</b>.  
+Mục tiêu của tôi là tạo ra những sản phẩm công nghệ hữu ích.
+</p>
+
+</div>
+
+</section>
+
+<section id="skills" class="reveal">
+
+<h2 class="title">Kỹ năng</h2>
+
+<div class="card">
+
+<div class="skill">HTML & CSS</div>
+<div class="bar"><div class="fill" data-width="85%"></div></div>
+
+<div class="skill">JavaScript</div>
+<div class="bar"><div class="fill" data-width="70%"></div></div>
+
+<div class="skill">Problem Solving</div>
+<div class="bar"><div class="fill" data-width="80%"></div></div>
+
+</div>
+
+</section>
+
+<section id="duan" class="reveal">
+
+<h2 class="title">Dự án</h2>
+
+<div class="projects">
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97">
+<div class="project-content">
+<h3>Website Portfolio</h3>
+<p>Website cá nhân giới thiệu bản thân và kỹ năng.</p>
+</div>
+</div>
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+<div class="project-content">
+<h3>Công cụ học tập</h3>
+<p>Ứng dụng hỗ trợ quản lý thời gian học tập.</p>
+</div>
+</div>
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+<div class="project-content">
+<h3>Tự động hóa</h3>
+<p>Script tự động hóa thao tác máy tính.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="lienhe" class="reveal">
+
+<h2 class="title">Liên hệ</h2>
+
+<div class="contact">
+
+<p><b>Email:</b> trinhtanphat2772008@gmail.com</p>
+
+<p><b>Địa chỉ:</b> Thanh Mỹ, Tân Định, Khánh Hòa</p>
+
+<p><b>Slogan:</b> "Công nghệ là bước tiến lớn của con người"</p>
+
+<hr><br>
+
+<h3>Gửi lời nhắn</h3>
+
+<input placeholder="Tên">
+<input placeholder="Email">
+<textarea rows="4" placeholder="Lời nhắn"></textarea>
+
+<button class="btn">Gửi</button>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 - Portfolio Trịnh Tấn Phát
+
+</footer>
+
+<button id="topBtn" onclick="topFunction()">↑</button>
+
+<script>
+
+/* scroll */
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({
+behavior:"smooth"
+});
+}
+
+/* reveal animation */
+
+window.addEventListener("scroll",function(){
+
+let reveals=document.querySelectorAll(".reveal");
+
+for(let i=0;i<reveals.length;i++){
+
+let windowHeight=window.innerHeight;
+let revealTop=reveals[i].getBoundingClientRect().top;
+let revealPoint=100;
+
+if(revealTop < windowHeight - revealPoint){
+reveals[i].classList.add("active");
+}
+
+}
+
+/* back to top */
+
+let btn=document.getElementById("topBtn");
+
+if(document.documentElement.scrollTop > 300){
+btn.style.display="block";
+}else{
+btn.style.display="none";
+}
+
+});
+
+/* top */
+
+function topFunction(){
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* skill animation */
+
+window.addEventListener("load",()=>{
+
+let fills=document.querySelectorAll(".fill");
+
+fills.forEach(fill=>{
+fill.style.width=fill.getAttribute("data-width");
+})
+
+})
+
+</script>
+
+</body>
+</html>
